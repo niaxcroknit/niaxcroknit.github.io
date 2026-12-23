@@ -24,6 +24,13 @@
       return '도안에서 완성 치수가 ' + r1(w * m / p) + 'cm에 가장 가까운 사이즈를 뜨세요. ' +
         '도안의 ' + r1(w) + 'cm 사이즈를 그대로 뜨면 약 ' + r1(w * p / m) + 'cm가 돼요.';
     },
+    width: function (v) {
+      var n = +v.n, w = +v.w, t = +v.t;
+      if (!(whole(n) && w > 0 && t > 0)) return '0보다 큰 숫자를 넣어 주세요. 코수는 정수예요.';
+      var need = Math.round(n / w * t), d = need - n;
+      return '실제 게이지는 10cm에 약 ' + r1(n / w * 10) + '코예요. ' + r1(t) + 'cm를 뜨려면 약 ' + need + '코가 필요해요' +
+        (d ? ' (지금보다 ' + Math.abs(d) + '코 ' + (d > 0 ? '많게' : '적게') + ').' : '. 지금 코수가 맞아요.');
+    },
     yarn: function (v) {
       var om = +v.om, ob = +v.ob, nm = +v.nm, mg = +v.mg;
       if (!(om > 0 && ob > 0 && nm > 0 && mg >= 0)) return '0보다 큰 숫자를 넣어 주세요.';
